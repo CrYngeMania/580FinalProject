@@ -105,7 +105,6 @@ def main():
     print("p10 <= median <= p90 everywhere:",
           np.all(rand["p10"] <= rand["median"]) and np.all(rand["median"] <= rand["p90"]))
 
-    # hit rate: any informative window gives a positive gain
     hit = (allg > 1e-9).mean(axis=1)
     theory = np.array([1 - np.prod([(342 - j) / (360 - j) for j in range(n)]) for n in budgets])
     print(f"budget 6: mean {rand['mean'][5]:.2f} (earlier ~3.69), hit rate {hit[5]:.3f} (theory {theory[5]:.3f})")

@@ -118,5 +118,33 @@ def main():
     print("budget 30: mean", round(rand["mean"][-1], 2), " median", round(rand["median"][-1], 2),
           " p90", round(rand["p90"][-1], 2), "  vs planner", round(greedy[-1], 2))
 
+
+# saving
+    out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "gain_vs_budget.npz")
+
+    np.savez(
+        out_path,
+        budgets=budgets,
+        greedy=greedy,
+        beam=beam,
+        uniform=uniform,
+        rand_mean=rand["mean"],
+        rand_median=rand["median"],
+        rand_p10=rand["p10"],
+        rand_p90=rand["p90"],
+        rand_all=rand["all"],
+        base=base,
+        n_seeds=n_seeds,
+        beam_width=5,
+    )
+
+    saved = np.load(out_path)
+    print(f"\nsaved to {out_path}")
+    print("keys:", saved.files)
+    print("greedy matches after reload:", np.array_equal(saved["greedy"], greedy))
+    print("rand_all shape after reload:", saved["rand_all"].shape)
+
 if __name__ == "__main__":
     main()

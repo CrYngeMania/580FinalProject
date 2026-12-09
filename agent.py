@@ -1,8 +1,8 @@
-from transit import model_vec, jacobian, fisher, fit, check_fit, default_bounds, simulate, make_times
+from transit import jacobian, fisher
 import jax
 import jax.numpy as jnp
 import numpy as np
-from scipy.optimize import least_squares
+
 
 #Candidate windows
 
@@ -61,12 +61,6 @@ def uncertainty(fish):
 
     return ret
 
-#Environment --> figure this out later, maybe class?
-
-def observe():
-    #give real data version ig
-    return None
-
 #beliefs
 
 def priors(stds):
@@ -103,9 +97,6 @@ def init_belief(theta_true, rng, scale=1.0, prior_factor=3.0):
     prior_width = prior_factor * scale * np.array([0.05 * est[0], 0.15, 0.10 * est[2], 0.003, 0.02])
 
     return est, prior_width
-
-def update_belief():
-    return None
 
 #Policies
 

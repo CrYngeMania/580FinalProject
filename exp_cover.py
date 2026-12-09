@@ -2,7 +2,6 @@ import numpy as np
 import time
 import os
 from transit import make_times, simulate, fit, fisher
-from agent import make_windows, all_window_fishers, make_prior, score, my_beam, my_uniform, my_random
 
 
 

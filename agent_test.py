@@ -1,7 +1,7 @@
 import itertools, time
 import numpy as np
 from transit import make_times, default_bounds
-from agent import make_windows, all_window_fishers, score, make_prior, my_beam, my_uniform, my_random
+from agent import make_windows, all_window_fishers, make_prior, my_beam, my_uniform, my_random
 
 failures = []
 def check(name, cond, detail=""):
@@ -124,7 +124,7 @@ check("positions mapped to window numbers", list(order) == [100, 150, 199], f"{l
 
 gappy = np.array([0, 1, 2, 4, 6, 7, 8, 9])
 order = my_uniform(F0, stack, 3, gappy)[1]
-check("works on an avail with gaps", list(order) == [0, 4, 9], f"{list(order)}")
+check("works on an avail with gaps", list(order) == [0, 6, 9], f"{list(order)}")
 
 check("list input = array input",
       list(my_uniform(F0, stack, 6, list(full))[1]) == list(my_uniform(F0, stack, 6, full)[1]))

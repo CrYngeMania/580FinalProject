@@ -86,10 +86,7 @@ def main():
     times = make_times(3.0, n_periods=3, cadence=0.0025)
     n_seeds = 500
 
-    res = run_coverage(20, theta_true, times, sigma, theta_true)
-    for key, val in res.items():
-        print(f"{key:9s} shape {val.shape}  dtype {val.dtype}")
-    print("seed 0 z matches single trial:", np.round(res["z"][0], 4))
+    res = run_coverage(n_seeds, theta_true, times, sigma, theta_true)
 
     summarise(res)
 
